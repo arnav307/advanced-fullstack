@@ -10,21 +10,23 @@ return new class extends Migration
      * Run the migrations.
      */
     public function up(): void
-   {
-       Schema::create('students', function (Blueprint $table) {
-           $table->id();
-           $table->string("name", 100)->nullable(false);
-           $table->string("email", 256)
-               ->nullable(false)
-               ->unique(true);
-           $table->string("phone", 20)
-               ->nullable();
-           $table->text("address")->nullable();
-           $table->date("date_of_birth")->nullable(false);
-           $table->timestamps();
-       });
-   }
+    {
+        if (Schema::hasTable('students')) {
+            return;
+        }
 
+        Schema::create('students', function (Blueprint $table) {
+            $table->id();
+            $table->string('name', 100)->nullable(false);
+            $table->string('email', 256)
+                ->nullable(false)
+                ->unique(true);
+            $table->string('phone', 20);
+            $table->text('address')->nullable();
+            $table->date('date_of_birth')->nullable();
+            $table->timestamps();
+        });
+    }
 
     /**
      * Reverse the migrations.
