@@ -72,6 +72,8 @@ class AuthAndCourseAuthorizationTest extends TestCase
         $response->assertRedirect(route('courses.index'));
         $this->assertAuthenticatedAs($user);
         $this->assertNotSame($initialSessionId, session()->getId());
+
+        $this->get('/login')->assertRedirect(route('courses.index'));
     }
 
     public function test_invalid_login_is_rejected_with_generic_error(): void
