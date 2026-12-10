@@ -243,9 +243,14 @@ class AuthAndCourseAuthorizationTest extends TestCase
 
         $student = Student::where('email', 'student@example.com')->firstOrFail();
 
+        session()->forget('success');
+
         $this->actingAs($userB)->get(route('students.index'))
             ->assertOk()
-            ->assertSee('Shared Student');
+            ->assertDontSee('Shared Student');
+        $this->actingAs($userB)->getJson(route('students.data'))
+            ->assertOk()
+            ->assertJsonFragment(['name' => 'Shared Student']);
         $this->actingAs($userB)->get(route('students.show', $student))->assertOk();
         $this->actingAs($userB)->get(route('students.edit', $student))->assertOk();
     }

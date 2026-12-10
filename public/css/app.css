@@ -41,6 +41,7 @@ th, td { border: 1px solid #cccccc; padding: 8px; text-align: left; }
 .form-group input[type="password"],
 .form-group input[type="date"],
 .form-group input[type="number"],
+.form-group input[type="search"],
 .form-group select,
 .form-group textarea { width: 100%; max-width: 400px; padding: 6px; }
 .form-group.checkbox label { display: inline; }
@@ -56,3 +57,6 @@ th, td { border: 1px solid #cccccc; padding: 8px; text-align: left; }
     font-size: inherit;
     margin-left: 20px;
 }
+
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.pagination-controls { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
